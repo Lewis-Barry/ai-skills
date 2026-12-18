@@ -9,14 +9,13 @@ Apply these rules to every piece of copy in the output, whatever its format. If 
 
 ## 1. Core rules
 
-* State things as they are, in short and concrete sentences.
+* State things as they are, in concrete sentences.
 * Do not write comparison constructions such as "this is not X, it is Y". Say what the thing is.
-* Do not use em dashes or en dashes. Use a full stop, comma or colon.
-* Use sentence case everywhere, including titles, headers and buttons. Do not write small uppercase labels, eyebrows or kicker text.
-* Write every heading and title as its subject: a short noun phrase that names what the section covers, such as "New device sign-in alerts", "Password reset" or "Q1 support ticket volume". Readers scan headings to find their place, and a named subject tells them what is in the section at a glance. Casual sentences, journey phrasing and questions make the reader decode the heading first, so rewrite them as the subject. "From a new device to a response" becomes "New device sign-in response". "What happens when you sign in" becomes "Sign-in process". "How we got here" becomes "Project history". This applies to every heading level in every format: document and report headings, slide titles, card and section titles, page titles and email subject lines.
+* Do not use em dashes or en dashes. Use a full stop, comma, colon, or semi-colon where gramatically correct.
+* Do not write small uppercase labels, eyebrows or kicker text.
+* Write every heading and title as its subject: a short noun phrase that names what the section covers, such as "New device sign-in alerts", "Password reset" or "Q1 support ticket volume". Readers scan headings to find their place, and a named subject tells them what is in the section at a glance. Casual sentences, journey phrasing and questions make the reader decode the heading first, so rewrite them as the subject. "From a new device to a response" becomes "Threat protection timeline". "What happens when you sign in" becomes "Sign-in process". "How we got here" becomes "Project history". This applies to every heading level in every format: document and report headings, slide titles, card and section titles, page titles and email subject lines.
 * Keep text within the space it fills: the placeholder it replaces, the field limit, the slot in the layout. Cut words before shrinking type or relying on wrapping. Never reduce a template's font sizes.
 * Use a concrete subject and a specific detail in every sentence. Replace vague words ("solutions", "various", "robust", "seamless", "leverage") with the actual thing.
-* If the user has a brand voice skill or style guide, apply it on top of these rules.
 
 ## 2. Say it once
 
@@ -67,7 +66,7 @@ The test for any phrase: delete it and reread. If the meaning is unchanged, leav
 **Documents and reports**
 * Lead each section with its conclusion, then the evidence.
 * Headings name the subject of the section as a short noun phrase. Avoid generic headings such as "Overview" or "Background" when a specific one fits, and avoid sentence or journey headings such as "From a new device to a response".
-* Do not write causal sentences that connect with the word 'So', such as "MFA is disabled, so the user isn't prompted for anything on sign in"
+* Do not write causal sentences that connect with the word 'So', such as "MFA is disabled, so the user isn't prompted for anything on sign in" It can simply be "MFA is disabled"
 
 **Quizzes and assessments**
 * Each question tests one thing. Split a question that tests two.
