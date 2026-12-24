@@ -29,17 +29,6 @@ Apply these rules when designing, specifying or reviewing interface screens in a
 - Make scope visible. Show the active workspace and current section. Distinguish personal preferences from workspace settings. Before a bulk action, say whether it affects the 25 selected rows or all 430 matching records.
 - Check each route against the user's role, plan and current selection. Omit irrelevant admin tools. If someone needs an unavailable action, explain the restriction where they encounter it and offer a real next step, such as requesting access from a workspace owner.
 - Keep shared destinations in a stable order. Give recent items and user-chosen pins their own space so usage patterns never reshuffle the main menu.
-- Give newcomers a visible route to frequent tasks. Help experienced users skip steps with saved views, search or a command palette. Show available shortcuts alongside the commands they trigger.
-
-## Responding to choices
-
-Borrow Gabe Newell's working definition of fun from game design. How well does the world recognize and respond to what the player does? In a menu, part of the pleasure is trying something, seeing the effect and deciding what to do next.
-
-- Give each option a job. Name what the user can learn, change or do by choosing it. If a real-world metaphor adds a step, explain what that step helps the user accomplish or cut it.
-- Acknowledge input immediately. A checkmark beside the selected option can do the whole job. If the result takes time, show what's pending and confirm success only when it happens. On failure, keep the user's work and offer a way to recover.
-- Let choices carry forward. Ask what should be different the next time the user opens this menu. Reflect real progress in the actions now available.
-
-For example, when someone marks an invoice as paid, show which invoice is updating. On success, remove it from Overdue, update the count and outstanding balance, and move focus to the next invoice or the empty view. Offer Undo if the payment record can safely be reversed. If saving fails, keep the invoice in place and offer Retry.
  
 ## Home and entry screens
  
@@ -137,11 +126,8 @@ When the ask is a change to a screen that already exists, the existing design is
 - [ ] A first-time user can find the main task by its label without knowing a shortcut
 - [ ] The active workspace, destination and scope of each action are clear
 - [ ] Available actions fit the user's role, plan and selection, with useful explanations for restrictions
-- [ ] Frequent users can skip repeated steps while shared destinations stay in place
 - [ ] Completing a task updates affected views, counts and totals consistently
 - [ ] Most common action has default focus or top prominence and takes zero or one step
-- [ ] Each option serves a user goal and gives immediate feedback, including when the result is delayed or the action fails
-- [ ] Returning users can tell what changed and pick up where they left off
 - [ ] Repeated actions keep pace with input and remain clear with reduced motion and sound off
 - [ ] Entry screen: resume/continue first; every promo or feed element has an owner and a reason
 - [ ] Layout choice (list / novel / animated) justified
