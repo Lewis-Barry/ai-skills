@@ -7,13 +7,12 @@ description: "Design or review SaaS, app and web menus, navigation structure, ho
  
 Apply these rules when designing, specifying or reviewing interface screens in apps, web products, dashboards, TV and kiosk interfaces. Adapted from Wandr, "Game Menu Design: Main Menus, Inventory and Screens" (https://www.wandr.studio/blog/game-menu-design). Most guidance comes from practitioner experience; treat figures as rules of thumb.
  
-## Five principles
+## Three principles
 
 - **Purpose** — What task earns this option a place here?
 - **Clarity** — Can someone predict where it leads or what it changes?
 - **Agency** — Can people see the effect of a choice and recover from a mistake?
-- **Continuity** — Can they leave, come back and pick up where they left off?
-- **Mastery** — What gets quicker as they learn the product?
+
 
 ## How to use
  
