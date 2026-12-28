@@ -13,6 +13,8 @@ Sketch the happy path in domain verbs. Name the value each step produces. Write 
 
 ## Give each decision a home
 
+When a file owns multiple independently changing responsibilities, separate them into cohesive modules with explicit dependencies. Keep the entry point readable as a sequence of domain operations. Avoid splitting files solely to satisfy a line-count target.
+
 - Group values people tune together in named defaults near their owner. Include units where ambiguous. Allow overrides at the boundary when useful for tests or callers. Leave mathematical identities in the formula.
 - When several branches ask about the same IDs, collect each case's properties in one record. Preserve stable external IDs. Give missing cases an explicit meaning. Keep ordered decisions and exceptions in readable code.
 - Resolve defaults, overrides, priorities and fallback rules once. Pass the resulting facts to the calculation. For example, resolve a subscription tier to a quota once. The usage check only needs the quota and the measured usage.
