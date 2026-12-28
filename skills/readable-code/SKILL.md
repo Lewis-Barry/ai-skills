@@ -1,58 +1,56 @@
 ---
 name: readable-code
-description: Apply before implementing features, multi-step changes or refactors, especially for configurable, stateful or deterministic behaviour. Keep rules easy to change, calculations independently testable and failures traceable.
+description: Use before implementing or refactoring features, especially configurable, stateful or deterministic behaviour. Keep rules easy to change, maths testable and failures traceable.
 ---
 
 # Readable code
 
-Cover all maintained frontend, backend, scripts, markup and styles. Exclude third-party, compiled and generated code or assets.
+Cover all maintained markup, styles, scripts and backend code. Exclude generated and third-party code and assets.
 
 ## Before coding
 
-Pick a likely change and a plausible bug. Plan the edit and breakpoint. Sketch the happy path in domain verbs, name each result and write that path first. Keep changes scoped and simple decisions inline when they fit in view.
+Trace the happy path in domain verbs. Identify each setting's owner and consumers, what goes stale and when, and which causes can look alike. Plan one likely edit and a breakpoint for one plausible bug. Scale this to the task.
 
-## Give each decision a home
+## Ownership
 
-- Separate independently changing responsibilities into cohesive modules with explicit dependencies. Never split solely by line count.
-- Group related settings in named defaults near their owner. Clarify ambiguous units. Allow boundary overrides where useful to callers or tests. Keep mathematical identities in formulas.
-- If branches repeat IDs, group each case's properties in one record. Preserve external IDs, define missing cases and keep decision order and exceptions explicit in code.
-- Resolve defaults, overrides, priorities and fallbacks once. Pass only resolved facts to calculations. Compare usage to quota after resolving the plan.
-- Expose time, randomness, I/O and mutation. Read or choose when required, pass values to deterministic helpers and give writes clear owners.
+- Define each rule once across layers. Check existing owners before adding literals. Derive dependent values. Group named defaults with their owner, specify units and allow useful test overrides.
+- Group repeated cases by ID in records. Preserve external IDs. Make missing cases, precedence and exceptions explicit.
+- Resolve defaults, overrides and fallbacks once. Pass resolved facts to pure calculations. Keep policy separate from maths.
+- Make time, randomness, I/O and writes explicit. For time-dependent, external or mutable values, define expiry and refresh triggers. Capture once only for intentional snapshots.
+- Preserve facts downstream decisions need to distinguish identical results through filtering, transformation and validation.
 
-## Make execution inspectable
+## Execution
 
-Keep domain steps, retries and early exits in the entry point. Adapt to the language and task. Scripts can read, validate and apply in one file. UIs can derive views from state and write in handlers. APIs can validate before storage.
+- Write the happy path first. Keep steps, retries and exits visible. Derive views from state and write in handlers.
+- Separate responsibilities that change independently. Pass only needed inputs. Extract named results or testable rules. Avoid forwarding chains and arbitrary splits.
+- Keep simple decisions inline, one significant decision per line. Name intermediate values so breakpoints expose inputs, causes and outputs.
+- Preserve return contracts and original errors. Keep causes inspectable without sensitive data or per-iteration logs.
 
-Extract helpers for named results, clear invariants or independent tests. Avoid forwarding chains and wrappers that merely rename obvious operations. Pass only needed inputs. Prefer small records to long positional lists or shared application state.
+## Source
 
-Put each significant decision on its own line. Name intermediate values that distinguish causes. Name complex conditions or use separate guards. For uploads, inspect the plan limit, measured bytes and comparison separately. Check equality against the spec.
-
-Preserve boolean or empty return contracts while keeping reasons and measurements inspectable internally. Preserve causes when wrapping errors. Exclude sensitive inputs from diagnostics and avoid per-iteration logs.
-
-## Make the source easy to scan
-
-- Use project style and formatters or language defaults. Never minify or compress maintained source. Indent nested markup and control flow consistently. Use one CSS declaration per line. Break long expressions and attribute lists at meaningful boundaries.
-- Use descriptive domain names and expand ambiguous abbreviations. Separate logical steps with whitespace. Group configuration, data, calculations, rendering and events distinctly. Keep details off the main path. Expose key functions in editor symbols.
-- Isolate large templates, SVGs, fixtures and static assets from logic, even within one file. Name reusable assets and templates clearly. Prefer native markup to large escaped strings.
-- Use short section comments where helpful. Explain decisions, constraints, non-obvious behaviour and order dependencies. Document units, assumptions and boundaries unclear from names. Cut narration, decorative banners and excess headings.
+- Follow project style or language defaults. Never minify maintained source. Indent consistently, wrap long expressions and attributes, and use one CSS declaration per line.
+- Use descriptive names. Group settings, data, calculations, rendering and handlers. Expose key functions in editor symbols.
+- Isolate named templates, SVGs, fixtures and assets from logic. Prefer native markup to escaped strings.
+- Comment only on non-obvious decisions, constraints, ordering or boundaries. Use short section labels where helpful.
 
 ## Behaviour checks
 
-1. Can rules and maths each change without understanding the other? Move misplaced case logic back to its owner.
-2. Reproduce the plausible bug from known inputs. Find the first wrong value or failed condition without adding prints.
-3. Test normal and exact boundary cases, then fallback or rejection separately. Derive expected results independently.
-4. When preserving behaviour, use existing fixtures or capture representative outputs first. Preserve random draw order, short-circuiting, rounding and side effects. Investigate differences before changing expectations.
-5. Single source of truth: Change one setting. Verify affected calculations, API requests, labels, layouts and fixtures follow without manual edits.
-6. Failure distinction: Simulate different causes of the same failure. Preserve each cause in diagnostics and report only confirmed causes to users.
+1. Change rules and maths independently.
+2. Reproduce the bug with known inputs. Locate the first wrong value without adding prints.
+3. Test normal cases, exact boundaries and fallbacks or rejection separately. Derive expectations independently.
+4. When preserving behaviour, compare fixtures or captured outputs. Preserve random draw order, short-circuiting, rounding and side effects. Investigate differences before changing expectations.
+5. Change one setting. Verify every consumer follows without edits, including calculations, requests, labels, layouts and fixtures.
+6. Trigger two causes of the same result. Verify downstream decisions and diagnostics distinguish them where needed. Show users only confirmed causes.
+7. Advance time or change a dependency without restarting. Verify refresh or intentional snapshot behaviour at the boundary.
 
-## Source readability acceptance tests
+## Source checks
 
-1. Navigation: Can newcomers find settings, main flow and relevant rules in 30 seconds?
-2. Editor: At typical width, can they read without routine horizontal scrolling or mental reformatting?
-3. Breakpoints: Can they pause on a significant operation and inspect inputs and output separately?
-4. Assets: Can they edit an icon, template or visual without traversing unrelated logic?
-5. Diff: Does one property or rule change produce a small, focused diff?
-6. Single file: Can they identify and navigate each responsibility in one file?
-7. Completeness: Verify that all delivered source files are complete, parse successfully and contain the required entry points. Run the primary execution path where possible. Report any unverified behaviour.
+1. Can a newcomer find settings, main flow and rules in 30 seconds?
+2. Can they read at typical editor width without routine scrolling sideways or reformatting?
+3. Can they inspect inputs and outputs separately at a breakpoint?
+4. Can they edit visuals or templates without tracing unrelated logic?
+5. Does one property or rule change yield a focused diff?
+6. Can they navigate each responsibility even in one file?
+7. Verify all delivered source is complete, parses and has required entry points. Run the primary path where possible.
 
-Report what you tested and any remaining uncertainty.
+Report tests and remaining uncertainty.
