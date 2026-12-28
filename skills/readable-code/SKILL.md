@@ -23,8 +23,8 @@ Trace the happy path in domain verbs. Identify each setting's owner and consumer
 
 - Separate independently changing responsibilities into cohesive modules with explicit dependencies. Never split solely by line count.
 - Write the happy path first. Keep steps, retries and exits visible. Resolve domain decisions before rendering. Render supplied results without rereading inputs or deciding outcomes. Write in handlers.
-- Keep orchestration to named steps. Extract substantive validation, calculations, decisions and rendering where they change independently. Pass only needed inputs. Extract named results or testable rules. Avoid forwarding chains and arbitrary splits.
-- Keep simple decisions inline, one significant decision per line. Name intermediate values so breakpoints expose inputs, causes and outputs.
+- Keep orchestration to named steps. Extract substantive validation, calculations, decisions and rendering where they change independently. Pass only needed inputs. Prefer small records to long positional argument lists or shared application state. Extract named results or testable rules. Avoid forwarding chains and arbitrary splits. Remove wrappers that merely rename obvious operations.
+- Keep simple decisions inline, one significant decision per line. Name complex conditions or use separate guards. Name intermediate values so breakpoints expose inputs, causes and outputs.
 - Preserve return contracts and original errors. Keep causes inspectable without sensitive data or per-iteration logs.
 
 ## Source
