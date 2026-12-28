@@ -47,7 +47,7 @@ When callers require a boolean or an empty result, preserve that contract. Keep 
 
 ## Prove the structure earns its keep
 
-1. Walk the likely change. If changing a rule requires editing unrelated calculations, move the remaining case knowledge back to its owner.
+1. Walk the likely change in both directions. Can a maintainer change a business rule without understanding the underlying maths? Can they change how the calculation works without understanding the wider business rules? If changing a rule requires editing unrelated calculations, move the remaining case knowledge back to its owner.
 2. Walk the bug. Can you reproduce it from known inputs and identify the first wrong value or failed condition without adding print statements?
 3. Exercise a normal case and the exact boundary where the decision changes. Check fallback or rejection separately. Use an independent expected result so a faulty calculation cannot validate itself.
 4. For behaviour-preserving work, compare against existing fixtures or capture representative outputs first. Preserve random draw order, short-circuiting, rounding and side effects. Investigate differences before updating expectations.
