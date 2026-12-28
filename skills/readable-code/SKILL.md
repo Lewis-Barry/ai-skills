@@ -51,5 +51,6 @@ Preserve boolean or empty return contracts while keeping reasons and measurement
 4. Assets: Can they edit an icon, template or visual without traversing unrelated logic?
 5. Diff: Does one property or rule change produce a small, focused diff?
 6. Single file: Can they identify and navigate each responsibility in one file?
+7. Completeness: Verify that all delivered source files are complete, parse successfully and contain the required entry points. Run the primary execution path where possible. Report any unverified behaviour.
 
 Report what you tested and any remaining uncertainty.
