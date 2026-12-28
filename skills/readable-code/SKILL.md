@@ -42,6 +42,8 @@ Preserve boolean or empty return contracts while keeping reasons and measurement
 2. Reproduce the plausible bug from known inputs. Find the first wrong value or failed condition without adding prints.
 3. Test normal and exact boundary cases, then fallback or rejection separately. Derive expected results independently.
 4. When preserving behaviour, use existing fixtures or capture representative outputs first. Preserve random draw order, short-circuiting, rounding and side effects. Investigate differences before changing expectations.
+5. Single source of truth: Change one setting. Verify affected calculations, API requests, labels, layouts and fixtures follow without manual edits.
+6. Failure distinction: Simulate different causes of the same failure. Preserve each cause in diagnostics and report only confirmed causes to users.
 
 ## Source readability acceptance tests
 
