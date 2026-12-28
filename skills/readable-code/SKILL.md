@@ -13,7 +13,7 @@ Trace the happy path in domain verbs. Identify each setting's owner and consumer
 
 ## Ownership
 
-- Define each rule once across layers. Check existing owners before adding literals. Derive dependent values. Group named defaults with their owner, specify units and allow useful test overrides.
+- Give each rule one owner across code, markup, styles and copy. Derive units, symbols, limits and messages from it. Derive dependent values. Group named defaults with their owner, specify units and allow useful test overrides.
 - Group repeated cases by ID in records. Preserve external IDs. Make missing cases, precedence and exceptions explicit.
 - Resolve defaults, overrides and fallbacks once. Pass resolved facts to pure calculations. Keep policy separate from maths.
 - Make time, randomness, I/O and writes explicit. For time-dependent, external or mutable values, define expiry and refresh triggers. Capture once only for intentional snapshots.
@@ -21,8 +21,8 @@ Trace the happy path in domain verbs. Identify each setting's owner and consumer
 
 ## Execution
 
-- Write the happy path first. Keep steps, retries and exits visible. Derive views from state and write in handlers.
-- Separate responsibilities that change independently. Pass only needed inputs. Extract named results or testable rules. Avoid forwarding chains and arbitrary splits.
+- Write the happy path first. Keep steps, retries and exits visible. Resolve domain decisions before rendering. Render supplied results without rereading inputs or deciding outcomes. Write in handlers.
+- Keep orchestration to named steps. Extract substantive validation, calculations, decisions and rendering where they change independently. Pass only needed inputs. Extract named results or testable rules. Avoid forwarding chains and arbitrary splits.
 - Keep simple decisions inline, one significant decision per line. Name intermediate values so breakpoints expose inputs, causes and outputs.
 - Preserve return contracts and original errors. Keep causes inspectable without sensitive data or per-iteration logs.
 
@@ -39,7 +39,7 @@ Trace the happy path in domain verbs. Identify each setting's owner and consumer
 2. Reproduce the bug with known inputs. Locate the first wrong value without adding prints.
 3. Test normal cases, exact boundaries and fallbacks or rejection separately. Derive expectations independently.
 4. When preserving behaviour, compare fixtures or captured outputs. Preserve random draw order, short-circuiting, rounding and side effects. Investigate differences before changing expectations.
-5. Change one setting. Verify every consumer follows without edits, including calculations, requests, labels, layouts and fixtures.
+5. Change the setting with the most consumers. Verify every consumer follows without edits, including calculations, requests, labels, layouts and fixtures.
 6. Trigger two causes of the same result. Verify downstream decisions and diagnostics distinguish them where needed. Show users only confirmed causes.
 7. Advance time or change a dependency without restarting. Verify refresh or intentional snapshot behaviour at the boundary.
 

@@ -19,9 +19,14 @@ Identify the baseline and reviewed snapshot. If the baseline is unclear, state t
 
 Where supported, delegate once to a fresh reviewer without inherited conversation. Supply requirements, scope, baseline, snapshot, checks and tests. Omit implementation justifications. The reviewer works directly without further delegation. Otherwise review directly and disclose the limitation.
 
-Keep the working tree untouched. Run experiments in a disposable copy of the snapshot. Trace rules across dependencies for duplicate ownership. Apply the current skill's behaviour and source checks to real changes and plausible bugs. Vary settings, exercise boundaries, inject distinct failures and run primary paths. Compare with the baseline before attributing regressions.
+Keep the working tree untouched. Run experiments in a disposable copy of the snapshot. Apply the current skill's behaviour and source checks to real changes and plausible bugs. Vary settings, exercise boundaries, inject distinct failures and run primary paths. Compare with the baseline before attributing regressions.
 
-Mark each applicable check passed, failed or unverified from evidence. Never infer a pass from design intent. Report coverage gaps and distinguish introduced, pre-existing and unattributed findings.
+- Trace domain decisions through handlers, templates and renderers. Hold results fixed and vary external state. Only declared presentation inputs should affect the view.
+- Inventory settings shared across layers. Change the one with the most consumers. Verify every representation, including units, symbols, limits and messages.
+- Inspect orchestration. Try changing validation, maths, decisions and rendering independently. Flag changes that require unrelated edits.
+- Seek a counterexample for each applicable rule. Intent, names, function length and a single passing example cannot establish compliance.
+
+Mark each applicable check passed, failed or unverified from evidence. Map confirmed violations to failed checks. Add a check if none covers the finding. Reconcile findings, statuses and totals before reporting. Report coverage gaps and distinguish introduced, pre-existing and unattributed findings.
 
 ## Report
 
