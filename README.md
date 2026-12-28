@@ -4,6 +4,7 @@
 |-------|--------|
 | Clearcopy | [skills/clearcopy/SKILL.md](skills/clearcopy/SKILL.md) |
 | Menu design | [skills/menudesign/SKILL.md](skills/menudesign/SKILL.md) |
+| Readable code | [skills/readable-code/SKILL.md](skills/readable-code/SKILL.md) |
 
 ## Install
 
@@ -14,6 +15,7 @@ Requires GitHub CLI 2.90 or later. Each command installs a user-level copy.
 ```sh
 gh skill install Lewis-Barry/ai-skills clearcopy --agent claude-code --scope user
 gh skill install Lewis-Barry/ai-skills menudesign --agent claude-code --scope user
+gh skill install Lewis-Barry/ai-skills readable-code --agent claude-code --scope user
 ```
 
 **OpenCode**
@@ -21,6 +23,7 @@ gh skill install Lewis-Barry/ai-skills menudesign --agent claude-code --scope us
 ```sh
 gh skill install Lewis-Barry/ai-skills clearcopy --agent opencode --scope user
 gh skill install Lewis-Barry/ai-skills menudesign --agent opencode --scope user
+gh skill install Lewis-Barry/ai-skills readable-code --agent opencode --scope user
 ```
 
 **GitHub Copilot**
@@ -28,6 +31,7 @@ gh skill install Lewis-Barry/ai-skills menudesign --agent opencode --scope user
 ```sh
 gh skill install Lewis-Barry/ai-skills clearcopy --agent github-copilot --scope user
 gh skill install Lewis-Barry/ai-skills menudesign --agent github-copilot --scope user
+gh skill install Lewis-Barry/ai-skills readable-code --agent github-copilot --scope user
 ```
 
 **Codex**
@@ -35,14 +39,15 @@ gh skill install Lewis-Barry/ai-skills menudesign --agent github-copilot --scope
 ```sh
 gh skill install Lewis-Barry/ai-skills clearcopy --agent codex --scope user
 gh skill install Lewis-Barry/ai-skills menudesign --agent codex --scope user
+gh skill install Lewis-Barry/ai-skills readable-code --agent codex --scope user
 ```
 
-Restart the tool if a skill does not appear. Claude Code runs Clearcopy with `/clearcopy`, OpenCode with `@clearcopy`, Codex with `$clearcopy`. Menu design is named `menu-design`.
+Restart the tool if a skill does not appear. Claude Code runs Clearcopy with `/clearcopy`, OpenCode with `@clearcopy`, Codex with `$clearcopy`. Menu design is named `menu-design`. Use `readable-code` to structure new code and refactors around decisions you can test and debug.
 
 For Claude on the web or in Cowork, follow [Claude's skill upload instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 ## Update
 
 ```sh
-gh skill update clearcopy menudesign
+gh skill update clearcopy menudesign readable-code
 ```
