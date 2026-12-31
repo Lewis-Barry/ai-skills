@@ -5,6 +5,8 @@ Skills for writing, interface design and code review in Claude Code, Codex, GitH
 | Skill | When to use it |
 | --- | --- |
 | [Clearcopy](skills/clearcopy/SKILL.md) | Tighten a draft, cut repetition and make vague wording concrete. |
+| [ClearContent](skills/clearcontent/SKILL.md) | Write concise copy and guide attention with headings, spacing and contrast. |
+| [SlideContent](skills/slidecontent/SKILL.md) | Turn notes or transcripts into slides with one message per slide and supporting speaker notes. |
 | [Menu design](skills/menudesign/SKILL.md) | Design or review menus, navigation, keyboard focus and accessibility. |
 | [App map](skills/app-map/SKILL.md) | Create or refresh `APP_MAP.md` so contributors can trace features to the code behind them. |
 | [Readable code](skills/readable-code/SKILL.md) | Structure new code and refactors so decisions are easy to test and debug. |

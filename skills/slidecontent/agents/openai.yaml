@@ -1,0 +1,4 @@
+interface:
+  display_name: "SlideContent"
+  short_description: "Create concise slides with one clear message each"
+  default_prompt: "Use $slidecontent to turn these notes into focused slides with speaker notes."

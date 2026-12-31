@@ -1,0 +1,4 @@
+interface:
+  display_name: "ClearContent"
+  short_description: "Write concise copy and guide attention with layout"
+  default_prompt: "Use $clearcontent to turn these notes into a concise project update."
